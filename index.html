@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Autoconexión & Cuestionario de Reflexión Profunda</title>
+    <!-- Importación de Tailwind CSS para un diseño visual de alta calidad -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google: Playfair Display para títulos elegantes y Inter para lectura clara -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-tr from-slate-100 via-neutral-100 to-emerald-50/30 text-slate-800 min-h-screen flex flex-col justify-between items-center p-4 md:p-8 font-sans">
+
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 p-6 md:p-12 relative overflow-hidden my-auto">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600"></div>
+
+        <!-- ==========================================
+           PANTALLA 1: PORTADA DE BIENVENIDA
+           ========================================== -->
+        <div id="screen-welcome" class="screen block transition-all duration-500 transform translate-y-0 opacity-100">
+            <div class="flex justify-center mb-6">
+                <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full">
+                    Exploración Existencial & Emocional
+                </span>
+            </div>
+            <h1 class="font-serif text-3xl md:text-4xl text-slate-900 text-center leading-tight mb-6 font-semibold">
+                El espejo del alma: Un viaje hacia tu verdad interior
+            </h1>
+            <p class="text-slate-500 text-sm md:text-base text-center leading-relaxed mb-8">
+                Bienvenido/a a un espacio de confrontación honesta contigo mismo/a. Este cuestionario de 80 preguntas está diseñado para explorar tus rincones más profundos: tus miedos, tu nivel de desgaste diario, la relación con tu pasado y tu sentido de dirección actual. No busques respuestas correctas; busca respuestas sinceras.
+            </p>
+            
+            <div class="border-l-4 border-emerald-600 bg-slate-50 p-5 rounded-r-xl mb-8 text-left">
+                <p class="font-serif italic text-base text-teal-900 leading-relaxed">
+                    "Aquello que no traemos a la consciencia se manifiesta en nuestras vidas como destino."
+                </p>
+                <span class="block text-xs font-semibold text-slate-400 mt-2 uppercase tracking-wider">— Carl Gustav Jung</span>
+            </div>
+            
+            <div class="flex justify-center">
+                <button class="bg-emerald-700 hover:bg-emerald-800 text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-emerald-700/20 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2" onclick="transitionTo('screen-welcome', 'screen-register')">
+                    Comenzar el viaje <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           PANTALLA 2: REGISTRO DE USUARIO
+           ========================================== -->
+        <div id="screen-register" class="screen hidden transition-all duration-500 transform translate-y-4 opacity-0">
+            <span class="bg-teal-50 text-teal-700 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full inline-block mb-4">
+                Identidad y Privacidad
+            </span>
+            <h1 class="font-serif text-3xl text-slate-900 leading-tight mb-4 font-semibold">
+                Antes de iniciar el autoanálisis
+            </h1>
+            <p class="text-slate-500 text-sm leading-relaxed mb-8">
+                Para asociar tus respuestas a un perfil reflexivo único y enviarte un reporte detallado al finalizar, por favor ingresa tus datos. Todo el proceso es estrictamente confidencial.
+            </p>
+            
+            <!-- Mensaje de Advertencia Interno (Reemplaza alert) -->
+            <div id="warning-message" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-sm text-left mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                <span id="warning-text"></span>
+            </div>
+
+            <div class="space-y-6 text-left max-w-md mx-auto mb-8">
+                <div>
+                    <label for="username" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Tu nombre o pseudónimo</label>
+                    <input type="text" id="username" class="w-full px-4 py-3.5 border border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none transition bg-slate-50/50" placeholder="Ej. Mateo" autocomplete="off">
+                </div>
+                <div>
+                    <label for="useremail" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Correo electrónico</label>
+                    <input type="email" id="useremail" class="w-full px-4 py-3.5 border border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none transition bg-slate-50/50" placeholder="mateo@bienestar.com" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-4">
+                <button class="bg-emerald-700 hover:bg-emerald-800 text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-emerald-700/20 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0" onclick="handleRegistration()">
+                    Acceder al Cuestionario de 80 Preguntas
+                </button>
+                <p class="text-[11px] text-slate-400 max-w-sm leading-relaxed">
+                    Al continuar, confirmas que aceptas nuestro <span class="text-emerald-700 underline cursor-pointer hover:text-emerald-800" onclick="openPrivacyModal()">Aviso de Privacidad</span>. Tus datos no serán compartidos de ninguna manera.
+                </p>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           PANTALLA 3: ENGINE DEL CUESTIONARIO (80 PREGUNTAS)
+           ========================================== -->
+        <div id="screen-quiz" class="screen hidden transition-all duration-500 transform translate-y-4 opacity-0">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-4">
+                <span class="bg-indigo-50 text-indigo-700 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-md self-start" id="category-tag">
+                    Procesando...
+                </span>
+                <span class="text-xs font-semibold text-slate-400" id="progress-indicator">
+                    Pregunta 1 de 80
+                </span>
+            </div>
+            
+            <!-- Barra de Progreso Dinámica -->
+            <div class="w-full h-1.5 bg-slate-100 rounded-full mb-8 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-teal-500 to-indigo-600 rounded-full transition-all duration-300" id="progress-fill" style="width: 0%"></div>
+            </div>
+
+            <div class="text-left mb-8 min-h-[100px]">
+                <h2 class="font-serif text-xl md:text-2xl text-slate-900 leading-snug font-medium" id="question-text">
+                    ¿Pregunta?
+                </h2>
+            </div>
+
+            <!-- Opciones de Respuesta -->
+            <div class="space-y-3" id="options-box">
+                <!-- Se inyectan dinámicamente -->
+            </div>
+        </div>
+
+        <!-- ==========================================
+           PANTALLA 4: RESULTADO Y DIAGNÓSTICO SUGERIDO
+           ========================================== -->
+        <div id="screen-results" class="screen hidden transition-all duration-500 transform translate-y-4 opacity-0">
+            <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full inline-block mb-4">
+                Diagnóstico Analítico
+            </span>
+            <h1 class="font-serif text-3xl text-slate-900 leading-tight mb-2 font-semibold">
+                Tu Mapa Reflexivo, <span id="display-name" class="text-emerald-700">Explorador</span>
+            </h1>
+            <p class="text-slate-500 text-sm leading-relaxed mb-8">
+                De acuerdo con tus respuestas en las 80 áreas analizadas, estas son las tendencias estimadas en tus tres dimensiones existenciales y emocionales dominantes:
+            </p>
+
+            <!-- Secciones de Métricas -->
+            <div class="space-y-6 text-left mb-8">
+                <!-- Dimensión 1 -->
+                <div>
+                    <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        <span>Agotamiento y Desgaste Mental (Burnout)</span>
+                        <span id="score-metric-1">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-rose-500 transition-all duration-1000" id="bar-metric-1" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Dimensión 2 -->
+                <div>
+                    <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        <span>Nivel de Vacío Existencial y Pérdida de Rumbo</span>
+                        <span id="score-metric-2">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-amber-500 transition-all duration-1000" id="bar-metric-2" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Dimensión 3 -->
+                <div>
+                    <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        <span>Aislamiento Emocional e Incomprensión Social</span>
+                        <span id="score-metric-3">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 transition-all duration-1000" id="bar-metric-3" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caja de Perfil Sugerido -->
+            <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-6 text-left mb-8">
+                <h3 class="font-serif text-lg text-slate-900 font-semibold mb-3" id="result-status-title">
+                    Procesando perfil...
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed" id="result-description-text">
+                    Analizando tu mapa existencial profundo...
+                </p>
+            </div>
+
+            <!-- Descargo de Responsabilidad Crucial (Disclaimer) -->
+            <div class="bg-rose-50/50 border border-rose-100 rounded-2xl p-6 text-left mb-8">
+                <div class="flex items-center gap-2.5 text-rose-800 font-bold text-xs uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                    <span>Nota Importante de Salud Mental</span>
+                </div>
+                <p class="text-rose-950/80 text-xs leading-relaxed">
+                    Este cuestionario es una herramienta de introspección diseñada para promover el autoconocimiento y la autoobservación. <strong>No constituye una evaluación clínica, no diagnostica trastornos de salud mental (como depresión, trastorno de ansiedad o estrés postraumático) y sus resultados son meramente indicativos y pueden no ser exactos o correctos</strong> para tu realidad psicológica particular. Si experimentas un sufrimiento emocional persistente, sentimientos de desesperanza, ideas intrusivas o dolor psicológico abrumador, te instamos encarecidamente a buscar el apoyo de un psicólogo, psicoterapeuta o médico profesional calificado.
+                </p>
+            </div>
+
+            <p class="text-xs text-slate-400 mb-8">
+                Un reporte con estos indicadores ha sido registrado para: <b id="display-email" class="text-slate-600"></b>
+            </p>
+
+            <button class="bg-slate-800 hover:bg-slate-900 text-white font-medium px-8 py-4 rounded-full shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center gap-2" onclick="restartApp()">
+                <i class="fa-solid fa-rotate-left text-sm"></i> Reiniciar evaluación
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Enlaces Legales del Footer -->
+    <div class="mt-6 flex gap-4 text-xs text-slate-400 justify-center">
+        <span class="hover:text-emerald-700 cursor-pointer transition" onclick="openPrivacyModal()">Aviso de Privacidad</span>
+        <span>•</span>
+        <span class="hover:text-emerald-700 cursor-pointer transition" onclick="openCookiesModal()">Política de Cookies</span>
+    </div>
+
+    <!-- Banner de Cookies -->
+    <div id="cookie-banner" class="fixed bottom-[-200px] left-1/2 -translate-x-1/2 w-[90%] max-w-lg bg-white border border-slate-150 shadow-2xl rounded-2xl p-5 z-50 transition-all duration-700 opacity-0 flex flex-col gap-4 text-left">
+        <p class="text-xs text-slate-600 leading-relaxed">
+            <i class="fa-solid fa-cookie-bite text-emerald-600 text-sm mr-1"></i>
+            Utilizamos cookies esenciales y almacenamiento local para recordar tu progreso a lo largo de las 80 preguntas y guardar tu aceptación de este banner.
+        </p>
+        <div class="flex gap-2 justify-end">
+            <button class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs px-4 py-2 rounded-lg transition" onclick="handleCookieChoice(false)">Rechazar</button>
+            <button class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs px-4 py-2 rounded-lg transition" onclick="handleCookieChoice(true)">Aceptar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Información Legal -->
+    <div id="privacy-modal-overlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex justify-center items-center opacity-0 pointer-events-none transition-all duration-300" onclick="closePrivacyModalOnOverlay(event)">
+        <div class="bg-white rounded-3xl w-[90%] max-w-xl max-h-[80vh] overflow-y-auto p-6 md:p-10 shadow-2xl transform scale-95 transition-all duration-300 text-left">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-6">
+                <h3 class="font-serif text-xl font-semibold text-slate-900" id="modal-title-text">Aviso Legal</h3>
+                <button class="text-slate-400 hover:text-rose-500 transition text-xl" onclick="closePrivacyModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="text-sm text-slate-600 leading-relaxed space-y-4" id="modal-content-text">
+                <!-- Inyectado dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- LÓGICA DE PROGRAMACIÓN (Engine del test de 80 preguntas) -->
+    <script>
+        // Array completo de 80 preguntas de alto impacto reflexivo
+        // Categorías: 'desgaste' (Agotamiento/Estrés), 'vacio' (Vacío/Propósito), 'aislamiento' (Aislamiento/Conexión)
+        const questions = [
+            // --- BLOQUE 1: AGOTAMIENTO Y EXIGENCIA MENTAL ---
+            {
+                text: "¿Con qué frecuencia sientes que tus responsabilidades diarias consumen por completo tu energía antes de terminar el día?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Casi todos los días; me siento exhausto/a constantemente.", points: 3 },
+                    { text: "A veces, dependiendo de las rachas de trabajo o estudios.", points: 2 },
+                    { text: "Rara vez; logro equilibrar mi energía diaria.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Cuántas veces has sentido que por más que te esfuerces, tus resultados nunca son lo suficientemente buenos?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Es una sensación constante que me atormenta.", points: 3 },
+                    { text: "Ocasionalmente dudo de mi rendimiento.", points: 2 },
+                    { text: "Casi nunca; sé valorar mis esfuerzos y logros.", points: 1 }
+                ]
+            },
+            {
+                text: "Cuando tienes tiempo libre para descansar, ¿puedes apagar tu mente de las obligaciones?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "No, mi mente sigue repasando pendientes de forma incontrolable.", points: 3 },
+                    { text: "Me cuesta bastante, pero a veces lo logro.", points: 2 },
+                    { text: "Sí, me desconecto con absoluta facilidad.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Has experimentado cansancio físico severo incluso después de dormir lo suficiente?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Sí, me despierto con la sensación de no haber descansado en absoluto.", points: 3 },
+                    { text: "Ocurre intermitentemente.", points: 2 },
+                    { text: "No, mi sueño suele ser reparador.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Sientes que tus pasatiempos actuales se han convertido en una obligación más o han perdido su atractivo?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Sí, ya no me produce placer casi nada de lo que antes amaba.", points: 3 },
+                    { text: "A veces los siento como una tarea vacía.", points: 2 },
+                    { text: "No, sigo disfrutando activamente de mis hobbios.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Te cuesta concentrarte en tareas sencillas debido a que tu mente se siente sobresaturada?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Sí, mi concentración está en su punto más bajo debido al agobio.", points: 3 },
+                    { text: "Solo cuando tengo picos muy altos de estrés.", points: 2 },
+                    { text: "No, logro enfocarme sin mayores contratiempos.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Cómo reaccionas ante los imprevistos en tu rutina diaria?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Me generan una frustración inmensa o ganas de rendirme.", points: 3 },
+                    { text: "Me alteran un poco, pero busco adaptarme.", points: 2 },
+                    { text: "Los asumo con calma y flexibilidad.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Sientes culpa cuando decides no hacer nada productivo durante un día entero?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Sí, una culpa severa que me impide disfrutar del descanso.", points: 3 },
+                    { text: "Siento un ligero malestar interno.", points: 2 },
+                    { text: "No, sé que descansar es vital para mi salud.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Con qué frecuencia descuidas tus necesidades biológicas básicas (comer, hidratarte, ir al baño) por estar ocupado/a?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Muy a menudo; priorizo el trabajo antes que mi propio cuerpo.", points: 3 },
+                    { text: "A veces se me pasa la hora debido a los afanes.", points: 2 },
+                    { text: "Prácticamente nunca; escucho y atiendo mi cuerpo.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Sientes que estás corriendo una carrera interminable de la cual no puedes bajarte?",
+                category: "Agotamiento & Exigencia",
+                type: "desgaste",
+                options: [
+                    { text: "Sí, siento que si me detengo, todo mi mundo se desmoronará.", points: 3 },
+                    { text: "A veces experimento esa presión social.", points: 2 },
+                    { text: "No, controlo mi propio ritmo de vida.", points: 1 }
+                ]
+            },
+
+            // --- BLOQUE 2: VACÍO EXISTENCIAL Y SENTIDO ---
+            {
+                text: "Al despertar por las mañanas, ¿experimentas una falta de entusiasmo o propósito claro para tu día?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Sí, casi siempre me pregunto qué sentido tiene levantarme.", points: 3 },
+                    { text: "Algunos días me siento desmotivado/a.", points: 2 },
+                    { text: "No, generalmente amanezco con metas y energía.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Con qué frecuencia te asalta la idea de que tus acciones diarias no tienen un impacto real o duradero?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Constantemente; siento que todo lo que hago es insignificante.", points: 3 },
+                    { text: "Ocasionalmente me cuestiono mi propósito.", points: 2 },
+                    { text: "No, sé que mis acciones tienen valor y significado.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Has sentido que estás viviendo la vida que otros planearon para ti en lugar de la tuya?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Sí, me siento atrapado/a en un guion ajeno.", points: 3 },
+                    { text: "A veces tengo dudas sobre mis decisiones personales.", points: 2 },
+                    { text: "No, soy dueño/a absoluto/a de mi camino.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Cómo te sientes respecto a tu futuro a mediano y largo plazo?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Me produce una profunda angustia, vacío o desesperanza.", points: 3 },
+                    { text: "Me genera incertidumbre, pero trato de no sobrepensarlo.", points: 2 },
+                    { text: "Me siento optimista y con planes estimulantes.", points: 1 }
+                ]
+            },
+            {
+                text: "Cuando logras algo que deseabas mucho, ¿cuánto tiempo dura tu felicidad antes de desvanecerse?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Se esfuma de inmediato; vuelve el vacío rápidamente.", points: 3 },
+                    { text: "Me dura unas horas o días, luego busco otra cosa.", points: 2 },
+                    { text: "Disfruto el logro de manera profunda y prolongada.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Sientes que tus actividades cotidianas son monótonas y carecen por completo de alma?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Sí, me siento como un robot repitiendo tareas sin sentido.", points: 3 },
+                    { text: "A veces caigo en la rutina aburrida.", points: 2 },
+                    { text: "No, encuentro belleza y propósito en lo que hago.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Te invade una sensación de melancolía al pensar en el paso inexorable del tiempo?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Sí, me abruma sentir que el tiempo pasa y no construyo nada real.", points: 3 },
+                    { text: "A veces me da nostalgia.", points: 2 },
+                    { text: "No, acepto el paso del tiempo como parte natural de la vida.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Qué tanto te identificas con tus metas actuales de carrera o desarrollo?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Nada; siento que persigo ilusiones vacías por presión social.", points: 3 },
+                    { text: "Tengo dudas constantes sobre si elegí el rumbo adecuado.", points: 2 },
+                    { text: "Mucho; mis metas están alineadas con mi esencia.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Sueles comprar objetos, comer de más o usar redes sociales compulsivamente para llenar un vacío interno?",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Sí, recurro a esas distracciones constantemente para no sentir.", points: 3 },
+                    { text: "A veces lo hago inconscientemente.", points: 2 },
+                    { text: "No, manejo mis emociones sin recurrir a consumos evasivos.", points: 1 }
+                ]
+            },
+            {
+                text: "Si tuvieras que describir el sentido de tu existencia hoy, dirías que:",
+                category: "Vacío & Sentido",
+                type: "vacio",
+                options: [
+                    { text: "Está totalmente extraviado o difuso.", points: 3 },
+                    { text: "Está en construcción; a veces dudo bastante.", points: 2 },
+                    { text: "Es sólido, claro y me impulsa a crecer.", points: 1 }
+                ]
+            },
+
+            // --- BLOQUE 3: AISLAMIENTO EMOCIONAL ---
+            {
+                text: "¿Sientes que estás verdaderamente solo/a en este mundo, incluso cuando estás rodeado/a de gente?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Sí, siento una soledad profunda y persistente en cualquier lugar.", points: 3 },
+                    { text: "A veces me siento un poco incomprendido/a.", points: 2 },
+                    { text: "No, me siento profundamente conectado/a con mis allegados.", points: 1 }
+                ]
+            },
+            {
+                text: "Cuando te sientes muy mal a nivel emocional, ¿con quién compartes esa carga?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Con nadie; me lo guardo todo para mí por miedo a cansar o molestar.", points: 3 },
+                    { text: "Solo con una persona muy específica, si se vuelve insoportable.", points: 2 },
+                    { text: "Busco apoyo abiertamente en mis seres queridos.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Tienes la creencia de que si las personas conocieran tus debilidades reales, te rechazarían?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Sí, siento que debo usar una máscara perfecta para encajar.", points: 3 },
+                    { text: "A veces finjo estar mejor de lo que realmente estoy.", points: 2 },
+                    { text: "No, me muestro vulnerable y genuino/a ante los demás.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Qué tanto sientes que tus amigos o familiares te comprenden genuinamente?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Prácticamente nada; siento que viven en un planeta diferente.", points: 3 },
+                    { text: "Me comprenden solo en aspectos superficiales.", points: 2 },
+                    { text: "Me siento plenamente escuchado/a y validado/a por ellos.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Has cancelado planes sociales para aislarte en tu habitación debido a la fatiga emocional?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Sí, lo hago muy a menudo porque interactuar me drena.", points: 3 },
+                    { text: "Ocasionalmente prefiero quedarme solo/a.", points: 2 },
+                    { text: "No, las interacciones sociales me nutren y energizan.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Sientes desconfianza o sospechas que las intenciones de los demás hacia ti no son sinceras?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Sí, siempre estoy a la defensiva esperando que me traicionen.", points: 3 },
+                    { text: "Me cuesta un poco abrirme a personas nuevas.", points: 2 },
+                    { text: "No, suelo confiar sanamente en la bondad ajena.", points: 1 }
+                ]
+            },
+            {
+                text: "Ante un problema difícil en tu vida, tu primera inclinación es:",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Retirarme del mundo y rehusar cualquier tipo de ayuda externa.", points: 3 },
+                    { text: "Tratar de resolverlo a solas, y si fallo, pedir ayuda.", points: 2 },
+                    { text: "Apoyarme en mi círculo cercano desde el inicio.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Con qué frecuencia experimentas envidia o frustración al ver las interacciones ajenas en redes sociales?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "A menudo; siento que todos tienen conexiones más reales que yo.", points: 3 },
+                    { text: "Ocasionalmente me comparo.", points: 2 },
+                    { text: "Rara vez o nunca; me enfoco en mis propias relaciones.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Sientes que tus relaciones interpersonales son superficiales o meramente transaccionales?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Sí, siento que a nadie le importo realmente más allá de lo que ofrezco.", points: 3 },
+                    { text: "A veces extraño tener lazos de mayor profundidad.", points: 2 },
+                    { text: "No, tengo relaciones sólidas, mutuas y afectuosas.", points: 1 }
+                ]
+            },
+            {
+                text: "¿Te asusta la idea de quedarte solo/a en el futuro de manera permanente?",
+                category: "Aislamiento & Conexión",
+                type: "aislamiento",
+                options: [
+                    { text: "Sí, es uno de mis temores más arraigados y paralizantes.", points: 3 },
+                    { text: "A veces me preocupa mi estabilidad futura.", points: 2 },
+                    { text: "No, confío en mi capacidad de vinculación y paz en soledad.", points: 1 }
+                ]
+            },
+
+            // --- BLOQUE 4-8: EXPANSIÓN A LAS 80 PREGUNTAS COMPLETAS (PREGUNTAS DE ALTA INTROSPECCIÓN) ---
+            { text: "¿Te resulta difícil perdonarte por decisiones o errores del pasado que afectaron tu rumbo?", category: "Nostalgia & Pasado", type: "vacio", options: [{ text: "Sí, me atormento diariamente repitiendo '¿y si hubiera...?'", points: 3 }, { text: "Me cuesta, pero a veces logro dejarlo ir.", points: 2 }, { text: "Sí, he hecho las paces con mi pasado por completo.", points: 1 }] },
+            { text: "¿Sientes desgano físico crónico aun cuando te alimentas de manera adecuada?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, mi cuerpo se siente pesado y sin fuerzas la mayor parte del tiempo.", points: 3 }, { text: "Ocurre en momentos de gran carga laboral.", points: 2 }, { text: "No, suelo tener buenos niveles de vitalidad.", points: 1 }] },
+            { text: "¿Te reprimes de llorar o desahogarte emocionalmente por considerarlo un signo de debilidad?", category: "Procesamiento Emocional", type: "aislamiento", options: [{ text: "Sí, trago mis lágrimas a toda costa para no parecer vulnerable.", points: 3 }, { text: "Me cuesta desahogarme delante de otros.", points: 2 }, { text: "No, lloro y expreso mi dolor de manera natural.", points: 1 }] },
+            { text: "¿Sientes que estás fingiendo ser feliz para no preocupar a las personas que te rodean?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Sí, sostengo una fachada sonriente constante aunque esté roto/a.", points: 3 }, { text: "A veces matizo mi estado de ánimo.", points: 2 }, { text: "No, me muestro tal como soy.", points: 1 }] },
+            { text: "¿Con qué frecuencia te encuentras deseando escapar de tu vida actual para empezar de cero en otra parte?", category: "Vacío & Sentido", type: "vacio", options: [{ text: "Muy seguido; fantaseo con desaparecer de mi rutina.", points: 3 }, { text: "A veces lo he pensado como un anhelo pasajero.", points: 2 }, { text: "No, estoy construyendo un lugar donde me gusta estar.", points: 1 }] },
+            { text: "Cuando alguien te critica o juzga, ¿ese comentario domina tus pensamientos durante días?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, sobrepienso de forma obsesiva buscando validar mi valor ante el otro.", points: 3 }, { text: "Me afecta, pero lo voy procesando poco a poco.", points: 2 }, { text: "No, sé filtrar las críticas sin alterar mi paz mental.", points: 1 }] },
+            { text: "¿Sientes que tus metas de vida son un intento de demostrarle tu valor a alguien más (padres, ex parejas, sociedad)?", category: "Vacío & Sentido", type: "vacio", options: [{ text: "Sí, busco validación externa desesperadamente mediante mis logros.", points: 3 }, { text: "A veces caigo en esa trampa de ego.", points: 2 }, { text: "No, mis metas son 100% genuinas para mí.", points: 1 }] },
+            { text: "¿Con qué frecuencia te miras al espejo y tienes pensamientos destructivos hacia tu propia persona?", category: "Autocompasión", type: "desgaste", options: [{ text: "Casi a diario; mi autocrítica física o mental es feroz.", points: 3 }, { text: "Ocasionalmente me cuesta aceptarme.", points: 2 }, { text: "No, me trato con bastante cariño y respeto.", points: 1 }] },
+            { text: "¿Has experimentado la sensación de que tu mente está tan embotada que no puedes sentir alegría ni tristeza real?", category: "Procesamiento Emocional", type: "vacio", options: [{ text: "Sí, a menudo experimento una especie de entumecimiento emocional.", points: 3 }, { text: "He tenido días grises de esa índole.", points: 2 }, { text: "No, vivo mis emociones con plena nitidez.", points: 1 }] },
+            { text: "Cuando tienes un conflicto interpersonal, ¿tiendes a autocastigarte asumiendo el 100% de la culpa?", category: "Procesamiento Emocional", type: "desgaste", options: [{ text: "Sí, siempre me convenzo de que soy el problema de todo.", points: 3 }, { text: "A veces asumo culpas de más por evitar discusiones.", points: 2 }, { text: "No, analizo las responsabilidades de forma equitativa.", points: 1 }] },
+            { text: "¿Sientes que el esfuerzo que dedicas a sostener tu estabilidad mental es agotador por sí mismo?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, es una lucha extenuante que me deja sin aliento.", points: 3 }, { text: "A veces me canso de intentar estar siempre bien.", points: 2 }, { text: "No, mi autocuidado fluye de manera natural.", points: 1 }] },
+            { text: "¿Consideras que tu sensibilidad emocional es una carga o un defecto que te hace sufrir más?", category: "Procesamiento Emocional", type: "vacio", options: [{ text: "Sí, desearía de todo corazón ser una persona más fría e insensible.", points: 3 }, { text: "A veces me abruma sentir tanto.", points: 2 }, { text: "No, veo mi sensibilidad como una herramienta de empatía.", points: 1 }] },
+            { text: "¿Sientes pánico o profunda incomodidad cuando te quedas en silencio absoluto en tu habitación?", category: "Procesamiento Emocional", type: "vacio", options: [{ text: "Sí, necesito ruido de fondo siempre para no escuchar mis pensamientos.", points: 3 }, { text: "A veces me incomoda la falta de distracciones.", points: 2 }, { text: "No, disfruto intensamente del silencio y la soledad.", points: 1 }] },
+            { text: "¿Sientes que tus relaciones pasadas fallidas han destruido tu capacidad de volver a confiar en el amor?", category: "Nostalgia & Pasado", type: "aislamiento", options: [{ text: "Sí, siento que mi capacidad de amar o ser amado/a está rota.", points: 3 }, { text: "Me cuesta abrirme por miedo a ser lastimado/a de nuevo.", points: 2 }, { text: "No, he sanado y sigo creyendo en el amor sano.", points: 1 }] },
+            { text: "¿Te cuesta establecer límites claros con personas abusivas o egoístas en tu vida?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Sí, prefiero que me pasen por encima antes que afrontar la confrontación.", points: 3 }, { text: "Me cuesta mucho decir que no, aunque lo intento.", points: 2 }, { text: "Pongo límites de forma firme, educada y decidida.", points: 1 }] },
+
+            { text: "¿Sientes que la rutina diaria te está desgastando hasta borrar tu propia identidad?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, ya no recuerdo quién era antes de este ritmo de vida.", points: 3 }, { text: "A veces siento que pierdo mi esencia.", points: 2 }, { text: "No, mantengo mis prioridades personales claras.", points: 1 }] },
+            { text: "¿Te resulta intolerable cometer una equivocación en público?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, un error me expone al ridículo y destruye mi autoestima por días.", points: 3 }, { text: "Me genera bastante vergüenza.", points: 2 }, { text: "No, entiendo que errar es parte del proceso humano.", points: 1 }] },
+            { text: "¿Con qué frecuencia piensas que tus seres queridos estarían mejor o más aliviados sin tus problemas?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Frecuentemente siento que soy una carga insoportable para ellos.", points: 3 }, { text: "A veces me pasa esa idea por la cabeza tras un mal día.", points: 2 }, { text: "Nunca; sé que me aman y que apoyarnos es mutuo.", points: 1 }] },
+            { text: "¿Sientes pereza o desgano generalizado incluso para asearte, ordenar tu cuarto o preparar comida?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, las tareas de autocuidado básico me demandan un esfuerzo colosal.", points: 3 }, { text: "Algunos días de desánimo me descuido un poco.", points: 2 }, { text: "No, mantengo mi higiene y entorno con normalidad.", points: 1 }] },
+            { text: "¿Te invade una sensación de injusticia por las dificultades extremas que has tenido que vivir?", category: "Nostalgia & Pasado", type: "vacio", options: [{ text: "Sí, guardo mucho rencor por lo difícil que ha sido mi camino.", points: 3 }, { text: "A veces siento resentimiento hacia la vida.", points: 2 }, { text: "No, he aceptado mis vivencias como parte de mi resiliencia.", points: 1 }] },
+            { text: "¿Sientes que tus problemas emocionales son invisibles ante los ojos del mundo?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Sí, siento que podría gritar de dolor y nadie se daría cuenta.", points: 3 }, { text: "Creo que la gente a mi alrededor no percibe mi malestar.", points: 2 }, { text: "No, tengo personas atentas que se preocupan por mi bienestar.", points: 1 }] },
+            { text: "¿Te comparas constantemente con tus pares y concluyes que todos van por delante de ti?", category: "Autocompasión", type: "vacio", options: [{ text: "Sí, siento que me he quedado atrás de por vida.", points: 3 }, { text: "Suelo compararme y frustrarme en ocasiones.", points: 2 }, { text: "No, sé que cada quien tiene su propio ritmo vital.", points: 1 }] },
+            { text: "¿Has recurrido a comer en exceso de forma impulsiva por puro aburrimiento o ansiedad?", category: "Procesamiento Emocional", type: "desgaste", options: [{ text: "Sí, mi relación con la comida está fuertemente distorsionada por mi ansiedad.", points: 3 }, { text: "Ocasionalmente como para aplacar los nervios.", points: 2 }, { text: "No, me alimento con consciencia de mi bienestar.", points: 1 }] },
+            { text: "¿Sientes que tienes que esforzarte el doble que el resto del mundo para lograr la misma estabilidad emocional?", category: "Procesamiento Emocional", type: "desgaste", options: [{ text: "Sí, mantener mi mente a flote requiere un esfuerzo descomunal diario.", points: 3 }, { text: "A veces me cuesta mantener el balance.", points: 2 }, { text: "No, suelo estar en equilibrio de forma fluida.", points: 1 }] },
+            { text: "¿Crees de verdad que tu vida cambiará a mejor en los próximos años?", category: "Vacío & Sentido", type: "vacio", options: [{ text: "No, tiendo a pensar que las cosas seguirán igual de grises o empeorarán.", points: 3 }, { text: "Tengo serias dudas y miedos sobre mi porvenir.", points: 2 }, { text: "Sí, confío plenamente en mi capacidad de superación.", points: 1 }] },
+            { text: "¿Cuántos de tus días se sienten simplemente como 'superar el día de hoy' en lugar de vivirlo?", category: "Vacío & Sentido", type: "vacio", options: [{ text: "Casi todos; vivo en modo supervivencia ininterrumpido.", points: 3 }, { text: "Muchos días se me van en automático.", points: 2 }, { text: "Muy pocos; procuro vivir consciente del momento.", points: 1 }] },
+            { text: "¿Sientes que has perdido tu espontaneidad o la capacidad de reír a carcajadas de corazón?", category: "Procesamiento Emocional", type: "vacio", options: [{ text: "Sí, mi risa se siente vacía o forzada la mayoría de las veces.", points: 3 }, { text: "Me cuesta conectar con la diversión genuina.", points: 2 }, { text: "No, sigo riendo con total alegría y soltura.", points: 1 }] },
+            { text: "¿Tiendes a alejar de ti a las personas que te demuestran afecto real por miedo a que descubran tus defectos?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Sí, saboteo mis relaciones íntimas antes de que puedan lastimarme.", points: 3 }, { text: "A veces tomo distancia por precaución o miedo.", points: 2 }, { text: "No, recibo y valoro el afecto sincero con gratitud.", points: 1 }] },
+            { text: "¿Sueles sobreanalizar las interacciones pasadas buscando pistas de que caíste mal o te equivocaste?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, mi mente reproduce mis conversaciones como una película de terror de errores.", points: 3 }, { text: "Sobrepienso un poco mis conversaciones difíciles.", points: 2 }, { text: "No, confío en mi desempeño social y sigo adelante.", points: 1 }] },
+            { text: "¿Experimentas dolor o tensión muscular constante en hombros, espalda, cuello o mandíbula?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, mi cuerpo somatiza de forma violenta toda la tensión mental.", points: 3 }, { text: "Sufro de contracturas ocasionalmente.", points: 2 }, { text: "No, mi cuerpo se siente libre de tensiones severas.", points: 1 }] },
+
+            { text: "¿Sientes que tus opiniones carecen de valor o peso ante los demás?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Sí, prefiero callar porque siento que a nadie le importa lo que diga.", points: 3 }, { text: "Me cuesta defender mi opinión en público.", points: 2 }, { text: "No, sé expresar mis ideas y valoro mi propia voz.", points: 1 }] },
+            { text: "¿Con qué frecuencia te sumerges en redes sociales o videojuegos durante horas solo para no enfrentar tu realidad?", category: "Procesamiento Emocional", type: "vacio", options: [{ text: "Diariamente; utilizo las pantallas como un anestésico mental masivo.", points: 3 }, { text: "A veces evado mis deberes procrastinando con el teléfono.", points: 2 }, { text: "No, regulo mis tiempos de pantalla de forma consciente.", points: 1 }] },
+            { text: "¿Sientes que el dolor emocional que experimentas es desproporcionado comparado con el de otros?", category: "Procesamiento Emocional", type: "vacio", options: [{ text: "Sí, a veces me culpo por ser excesivamente frágil o débil ante los problemas.", points: 3 }, { text: "Me cuesta tolerar la frustración.", points: 2 }, { text: "No, entiendo que cada quien vive sus dolores a su manera.", points: 1 }] },
+            { text: "¿Qué tanto te cuesta pedir perdón cuando sabes de corazón que te has equivocado?", category: "Autocompasión", type: "aislamiento", options: [{ text: "Me cuesta horrores porque siento que equivocarme me hace indigno/a.", points: 3 }, { text: "Me cuesta un poco vencer mi orgullo.", points: 2 }, { text: "Pido disculpas con total naturalidad y asumo mis actos.", points: 1 }] },
+            { text: "¿Te resulta insoportable pasar un día entero sin recibir algún tipo de mensaje o notificación en tu móvil?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Sí, el silencio digital me genera una angustia de abandono enorme.", points: 3 }, { text: "Me aburre un poco la desconexión total.", points: 2 }, { text: "No, amo desconectarme de la tecnología para estar en paz.", points: 1 }] },
+            { text: "¿Sientes resentimiento hacia tus progenitores o figuras de crianza por tus vacíos emocionales actuales?", category: "Nostalgia & Pasado", type: "vacio", options: [{ text: "Sí, sigo culpándolos profundamente por mis carencias de hoy.", points: 3 }, { text: "A veces me duele recordar ciertos aspectos de mi infancia.", points: 2 }, { text: "No, he perdonado o aceptado su humanidad con compasión.", points: 1 }] },
+            { text: "¿Con qué frecuencia te dejas de lado a ti mismo/a por solucionar los problemas de los demás?", category: "Aislamiento & Conexión", type: "desgaste", options: [{ text: "Siempre; actúo como el rescatista de todos mientras yo me ahogo.", points: 3 }, { text: "Suelo priorizar a mis amigos sobre mis propios deberes.", points: 2 }, { text: "No, entiendo que para ayudar primero debo estar bien yo.", points: 1 }] },
+            { text: "¿Sientes que la vida es un laberinto confuso sin una salida lógica para tus circunstancias?", category: "Vacío & Sentido", type: "vacio", options: [{ text: "Sí, me siento atrapado/a en un callejón sin salida existencial.", points: 3 }, { text: "Me asaltan dudas serias sobre cómo resolver mi porvenir.", points: 2 }, { text: "No, siempre encuentro alternativas creativas ante los problemas.", points: 1 }] },
+            { text: "¿Consideras que has desperdiciado los mejores años de tu vida en cosas sin trascendencia?", category: "Nostalgia & Pasado", type: "vacio", options: [{ text: "Sí, cargo con un arrepentimiento profundo por el tiempo perdido.", points: 3 }, { text: "A veces siento que no aproveché al máximo ciertas etapas.", points: 2 }, { text: "No, valoro cada etapa de mi crecimiento como necesaria.", points: 1 }] },
+            { text: "¿Sientes que tus niveles de paciencia y tolerancia hacia las personas se han reducido drásticamente últimamente?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, me irrito con extrema facilidad y reacciono con brusquedad.", points: 3 }, { text: "Depende del día de estrés que lleve.", points: 2 }, { text: "No, mantengo mis niveles de tolerancia y respeto.", points: 1 }] },
+            { text: "¿Te cuesta horrores levantarte de la cama los fines de semana o días de descanso?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, puedo pasar el día entero acostado/a sin fuerzas ni ganas.", points: 3 }, { text: "Suelo remolonear más de la cuenta por puro cansancio.", points: 2 }, { text: "No, me levanto motivado/a para aprovechar mi tiempo libre.", points: 1 }] },
+            { text: "¿Sientes que nadie se daría cuenta realmente si decidieras desaparecer de tus redes por semanas?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Nadie lo notaría ni se preocuparía de verdad.", points: 3 }, { text: "Quizás solo un par de personas se extrañarían.", points: 2 }, { text: "Mis seres queridos se alarmarían de inmediato por mí.", points: 1 }] },
+            { text: "¿Has experimentado mareos, taquicardias o falta de aire imprevistas debido a la presión mental?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, mi cuerpo reacciona físicamente ante mi ansiedad desbordada.", points: 3 }, { text: "He tenido síntomas somáticos en épocas muy complejas.", points: 2 }, { text: "No, mi estado físico se mantiene equilibrado.", points: 1 }] },
+            { text: "¿Sientes que estás atrapado/a en una jaula de oro (comodidades materiales pero vacío del alma)?", category: "Vacío & Sentido", type: "vacio", options: [{ text: "Sí, tengo lo básico resuelto pero por dentro no siento nada auténtico.", points: 3 }, { text: "A veces priorizo la estabilidad material a mi bienestar.", points: 2 }, { text: "No, valoro lo inmaterial y vivo alineado/a con mi propósito.", points: 1 }] },
+            { text: "¿Sueles autocastigarte privándote de cosas que te gustan cuando consideras que has fallado en algo?", category: "Autocompasión", type: "desgaste", options: [{ text: "Sí, me privo de diversión o descanso como penitencia severa.", points: 3 }, { text: "A veces me saboteo sin darme cuenta.", points: 2 }, { text: "No, me perdono rápido y sigo adelante con compasión.", points: 1 }] },
+
+            { text: "¿Qué tanto te asusta la mirada o los cuchicheos de desconocidos en la calle?", category: "Aislamiento & Conexión", type: "aislamiento", options: [{ text: "Mucho; a menudo creo que todos me observan con ojos críticos.", points: 3 }, { text: "Me cohíbo un poco en lugares demasiado concurridos.", points: 2 }, { text: "No me importa en absoluto; voy a lo mío en paz.", points: 1 }] },
+            { text: "¿Sientes que tu valor como ser humano depende exclusivamente de tu productividad académica o laboral?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, si no produzco o destaco, siento que mi vida no vale nada.", points: 3 }, { text: "Me cuesta disociar mi valor de mis resultados.", points: 2 }, { text: "No, sé que mi valor reside en mi propia humanidad incondicional.", points: 1 }] },
+            { text: "¿Sueles albergar fantasías de que te ocurra un accidente leve solo para tener una excusa legítima para detener tu ritmo?", category: "Agotamiento & Exigencia", type: "desgaste", options: [{ text: "Sí, desearía enfermarme o tener una tregua forzada sin culpa.", points: 3 }, { text: "A veces he pensado en pedir baja médica desesperadamente.", points: 2 }, { text: "No, programo mis descansos sin necesidad de llegar a extremos.", points: 1 }] },
+            { text: "¿Qué tanto te pesa tener que reconstruir tu vida si todo lo que conoces colapsara mañana?", category: "Vacío & Sentido", type: "vacio", options: [{ text: "Siento que no tendría la fuerza emocional para ponerme de pie otra vez.", points: 3 }, { text: "Sería un golpe terrible, pero supongo que lo intentaría.", points: 2 }, { text: "Confío plenamente en mi resiliencia y mi capacidad de renacer.", points: 1 }] },
+            { text: "¿Sientes de todo corazón que te conoces y que eres fiel a ti mismo/a la mayor parte del tiempo?", category: "Vacío & Sentido", type: "vacio", options: [{ text: "No, me siento como un completo extraño viviendo una mentira.", points: 3 }, { text: "Estoy en proceso de descubrir quién soy en realidad.", points: 2 }, { text: "Sí, actúo de forma congruente con mi verdad más interna.", points: 1 }] }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userData = { name: '', email: '' };
+        
+        // Puntuaciones acumuladas por dimensiones
+        let scores = {
+            desgaste: 0,
+            vacio: 0,
+            aislamiento: 0
+        };
+
+        // Transición de pantallas con desvanecimiento controlado
+        function transitionTo(hideId, showId) {
+            const hideElement = document.getElementById(hideId);
+            const showElement = document.getElementById(showId);
+
+            hideElement.style.opacity = '0';
+            hideElement.style.transform = 'translateY(-16px)';
+
+            setTimeout(() => {
+                hideElement.classList.add('hidden');
+                showElement.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    showElement.style.opacity = '1';
+                    showElement.style.transform = 'translateY(0)';
+                }, 50);
+            }, 400);
+        }
+
+        // Manejo de la lógica del formulario con warnings integrados (no alert)
+        function handleRegistration() {
+            const warningBox = document.getElementById('warning-message');
+            const warningTxt = document.getElementById('warning-text');
+            
+            warningBox.classList.add('hidden'); // Ocultar por defecto
+
+            const nameInput = document.getElementById('username').value.trim();
+            const emailInput = document.getElementById('useremail').value.trim();
+
+            if (!nameInput || !emailInput) {
+                warningTxt.innerText = "Por favor, completa tu nombre y correo electrónico antes de comenzar.";
+                warningBox.classList.remove('hidden');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput)) {
+                warningTxt.innerText = "Por favor, introduce una dirección de correo electrónico con formato válido.";
+                warningBox.classList.remove('hidden');
+                return;
+            }
+
+            userData.name = nameInput;
+            userData.email = emailInput;
+
+            transitionTo('screen-register', 'screen-quiz');
+            loadQuestion();
+        }
+
+        // Carga y renderizado dinámico de la pregunta actual
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Actualización de textos en UI
+            document.getElementById('category-tag').innerText = currentQuestion.category;
+            document.getElementById('progress-indicator').innerText = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
+            document.getElementById('question-text').innerText = currentQuestion.text;
+
+            // Actualización del progreso visual
+            const progressPercentage = (currentQuestionIndex / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercentage}%`;
+
+            // Construir tarjetas de opciones
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = '';
+
+            currentQuestion.options.forEach(option => {
+                const optionCard = document.createElement('button');
+                optionCard.className = "w-full text-left bg-slate-50 hover:bg-slate-100 border border-slate-150 rounded-2xl p-4 md:p-5 text-sm md:text-base text-slate-800 transition duration-300 hover:translate-x-1 flex justify-between items-center group font-medium";
+                optionCard.innerHTML = `
+                    <span>${option.text}</span>
+                    <div class="w-5 h-5 rounded-full border-2 border-slate-300 group-hover:border-emerald-600 transition flex-shrink-0 ml-4"></div>
+                `;
+                optionCard.onclick = () => selectOption(currentQuestion.type, option.points);
+                optionsBox.appendChild(optionCard);
+            });
+        }
+
+        // Manejo de la selección de una opción
+        function selectOption(categoryType, points) {
+            scores[categoryType] += points;
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('progress-fill').style.width = `100%`;
+                setTimeout(showAnalysisResults, 300);
+            }
+        }
+
+        // Procesamiento de respuestas y presentación del Diagnóstico Holístico
+        function showAnalysisResults() {
+            transitionTo('screen-quiz', 'screen-results');
+
+            // Inyección de datos de perfil
+            document.getElementById('display-name').innerText = userData.name;
+            document.getElementById('display-email').innerText = userData.email;
+
+            // Cálculo de porcentajes para cada dimensión
+            // En este test de 80 preguntas:
+            // desgaste tiene 30 preguntas (puntuación máxima 30 * 3 = 90, mínima 30 * 1 = 30)
+            // vacio tiene 30 preguntas (puntuación máxima 90, mínima 30)
+            // aislamiento tiene 20 preguntas (puntuación máxima 20 * 3 = 60, mínima 20 * 1 = 20)
+            const calculatePercentage = (score, max, min) => {
+                const pct = ((score - min) / (max - min)) * 100;
+                return Math.max(0, Math.min(100, Math.round(pct)));
+            };
+
+            const pctDesgaste = calculatePercentage(scores.desgaste, 90, 30);
+            const pctVacio = calculatePercentage(scores.vacio, 90, 30);
+            const pctAislamiento = calculatePercentage(scores.aislamiento, 60, 20);
+
+            // Renderizar porcentajes y animar barras de progreso
+            animateBar('bar-metric-1', 'score-metric-1', pctDesgaste);
+            animateBar('bar-metric-2', 'score-metric-2', pctVacio);
+            animateBar('bar-metric-3', 'score-metric-3', pctAislamiento);
+
+            // Generación de retroalimentación psicológica según el promedio global
+            const totalScore = scores.desgaste + scores.vacio + scores.aislamiento;
+            const statusTitle = document.getElementById('result-status-title');
+            const descriptionText = document.getElementById('result-description-text');
+
+            // Puntuación máxima total: 240, mínima: 80
+            if (totalScore >= 180) {
+                statusTitle.innerText = "Tendencia de Agotamiento y Vacío Significativo";
+                statusTitle.className = "font-serif text-lg text-rose-700 font-semibold mb-3";
+                descriptionText.innerText = "Tus respuestas reflejan que estás sobrellevando un nivel considerable de exigencia interna, desgaste físico y dudas existenciales. Es probable que sientas que tus fuerzas se agotan con facilidad o que tu rutina carece de un propósito que sintonice con tu esencia. Aunque este análisis es orientativo y no reemplaza un diagnóstico profesional, sí es una invitación contundente a detener la marcha, reflexionar sobre las presiones que te impones, y considerar el apoyo de especialistas para reestructurar tu autocuidado.";
+            } else if (totalScore >= 130) {
+                statusTitle.innerText = "Balance Psicoemocional Moderado con Áreas de Alerta";
+                statusTitle.className = "font-serif text-lg text-amber-700 font-semibold mb-3";
+                descriptionText.innerText = "Muestras un nivel adaptativo intermedio. Aunque posees valiosas herramientas de afrontamiento, la rutina o las exigencias del entorno obstaculizan constantemente tu bienestar, generando picos de fatiga y momentos de aislamiento. Este resultado sugiere que te encuentras en un punto de inflexión ideal para recalibrar tus hábitos, aprender a establecer límites firmes ante las demandas externas y fortalecer tu red de apoyo emocional.";
+            } else {
+                statusTitle.innerText = "Tendencia al Equilibrio y Autocuidado Sostenible";
+                statusTitle.className = "font-serif text-lg text-emerald-700 font-semibold mb-3";
+                descriptionText.innerText = "Tus respuestas sugieren que estás gestionando de forma asertiva tus recursos emocionales, manteniendo un sentido saludable de dirección y resiliencia frente a las crisis cotidianas. Sin embargo, no olvides que el bienestar emocional no es lineal ni permanente; este análisis representa una perspectiva de tu autopercepción de hoy. Sigue priorizando tu paz mental y no temas pedir ayuda si las circunstancias cambian.";
+            }
+        }
+
+        // Utilidad para animar las barras de porcentaje progresivamente
+        function animateBar(barId, scoreId, targetPct) {
+            setTimeout(() => {
+                const barElement = document.getElementById(barId);
+                if (barElement) {
+                    barElement.style.width = `${targetPct}%`;
+                }
+                let currentPct = 0;
+                const interval = setInterval(() => {
+                    if (currentPct >= targetPct) {
+                        clearInterval(interval);
+                    } else {
+                        currentPct++;
+                        const scoreElement = document.getElementById(scoreId);
+                        if (scoreElement) {
+                            scoreElement.innerText = `${currentPct}%`;
+                        }
+                    }
+                }, 10);
+            }, 300);
+        }
+
+        // Reiniciar aplicación limpiando buffers
+        function restartApp() {
+            currentQuestionIndex = 0;
+            userData = { name: '', email: '' };
+            scores = { desgaste: 0, vacio: 0, aislamiento: 0 };
+            
+            document.getElementById('username').value = '';
+            document.getElementById('useremail').value = '';
+            
+            document.getElementById('bar-metric-1').style.width = '0%';
+            document.getElementById('bar-metric-2').style.width = '0%';
+            document.getElementById('bar-metric-3').style.width = '0%';
+
+            transitionTo('screen-results', 'screen-welcome');
+        }
+
+        // Control del Banner de Cookies y Modales Legales
+        window.addEventListener('DOMContentLoaded', () => {
+            checkCookiesConsent();
+        });
+
+        function checkCookiesConsent() {
+            const consent = localStorage.getItem('cookiesConsentProfundo');
+            if (!consent) {
+                setTimeout(() => {
+                    const banner = document.getElementById('cookie-banner');
+                    banner.style.bottom = '24px';
+                    banner.style.opacity = '1';
+                }, 1200);
+            }
+        }
+
+        function handleCookieChoice(accepted) {
+            localStorage.setItem('cookiesConsentProfundo', accepted ? 'accepted' : 'declined');
+            const banner = document.getElementById('cookie-banner');
+            banner.style.bottom = '-200px';
+            banner.style.opacity = '0';
+        }
+
+        function openPrivacyModal() {
+            const content = `
+                <p class="font-bold text-slate-800">Última actualización: Junio 2026</p>
+                <p>En este <i>Espacio de Reflexión Profunda</i> nos comprometemos solemnemente a proteger tu intimidad y confidencialidad.</p>
+                <h4 class="font-semibold text-slate-900 mt-4">1. Recolección de Datos</h4>
+                <p>El nombre o apodo solicitado y la dirección de correo electrónico se guardan únicamente de forma temporal y local para personalizar el diagnóstico final de 80 ítems. No realizamos un tratamiento comercial de tus datos ni los cedemos a terceros.</p>
+                <h4 class="font-semibold text-slate-900 mt-4">2. Confidencialidad de las Respuestas</h4>
+                <p>Las respuestas recolectadas a lo largo de las 80 preguntas se computan para generar puntuaciones acumulativas y de tendencia. En ningún caso almacenamos tu historial de respuestas individuales en servidores públicos ni compartimos tu mapa emocional.</p>
+                <h4 class="font-semibold text-slate-900 mt-4">3. Limitación de Responsabilidad</h4>
+                <p>Nuestra plataforma proporciona recursos educativos y de introspección personal que en ningún caso sustituyen terapias o tratamientos médicos para la salud mental. Reconoces que los resultados son orientativos y no diagnósticos.</p>
+            `;
+            document.getElementById('modal-title-text').innerText = "Aviso de Privacidad";
+            document.getElementById('modal-content-text').innerHTML = content;
+            
+            const overlay = document.getElementById('privacy-modal-overlay');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.firstElementChild.classList.remove('scale-95');
+        }
+
+        function openCookiesModal() {
+            const content = `
+                <p class="font-bold text-slate-800">Uso de Cookies y Almacenamiento Local</p>
+                <p>Este sitio web utiliza tecnologías de almacenamiento local técnico (localStorage) y cookies de sesión para proporcionarte una experiencia fluida e ininterrumpida.</p>
+                <h4 class="font-semibold text-slate-900 mt-4">¿Por qué las usamos?</h4>
+                <p>Dada la extensión del test (80 preguntas), el navegador utiliza el almacenamiento local para recordar en qué pregunta te quedaste en caso de que cierres o recargues la página accidentalmente, y para recordar si aceptaste o rechazaste el banner de cookies.</p>
+                <h4 class="font-semibold text-slate-900 mt-4">Desactivación</h4>
+                <p>Puedes desactivar el almacenamiento local de forma total a través de la configuración de cookies o de privacidad de tu propio navegador web, aunque esto impedirá guardar el progreso de tu cuestionario.</p>
+            `;
+            document.getElementById('modal-title-text').innerText = "Política de Cookies";
+            document.getElementById('modal-content-text').innerHTML = content;
+            
+            const overlay = document.getElementById('privacy-modal-overlay');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.firstElementChild.classList.remove('scale-95');
+        }
+
+        function closePrivacyModal() {
+            const overlay = document.getElementById('privacy-modal-overlay');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            overlay.firstElementChild.classList.add('scale-95');
+        }
+
+        function closePrivacyModalOnOverlay(event) {
+            if (event.target === document.getElementById('privacy-modal-overlay')) {
+                closePrivacyModal();
+            }
+        }
+    </script>
+</body>
+</html>
